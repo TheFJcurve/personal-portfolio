@@ -2,7 +2,7 @@
 
 import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
-import { FaMoon, FaSun } from "react-icons/fa";
+import Icon from "./ui/Icon";
 
 const subscribe = () => () => {};
 
@@ -18,7 +18,7 @@ export default function ThemeToggle() {
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className="rounded-md p-2 transition hover:scale-110 hover:text-accent-500 active:scale-90"
     >
-      {isDark ? <FaMoon /> : <FaSun />}
+      <Icon name={isDark ? "moon" : "sun"} />
     </button>
   );
 }

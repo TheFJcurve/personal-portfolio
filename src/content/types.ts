@@ -27,8 +27,8 @@ export type StackGroup = { category: string; items: string[] };
 export type Profile = {
   name: string;
   headline: string;
+  role: string;
   email: string;
-  location?: string;
   bio: string[];
   photo: { src: string; alt: string; width: number; height: number };
   socials: Social[];
@@ -48,12 +48,12 @@ export type SkillGroup = {
 export type Experience = {
   id: string;
   company: string;
+  shortName?: string;
   companyUrl?: string;
   companyBlurb?: string;
   role?: string;
   location?: string;
   dates?: DateRange;
-  coopTerms: TermId[];
   summary?: string;
   highlights: Feature[];
   stack: string[];
@@ -70,6 +70,7 @@ export type Project = {
   event?: string;
   team: "solo" | "team";
   period?: Period;
+  course?: string;
   description: string;
   features: { heading?: string; items: Feature[] }[];
   contributions?: string[];
@@ -98,7 +99,7 @@ type TermBase = {
   courses: Course[];
 };
 
-export type StudyTerm = TermBase & { kind: "study"; label: StudyTermLabel };
+export type StudyTerm = TermBase & { id: StudyTermLabel; kind: "study" };
 
 export type CoopTerm = TermBase & {
   kind: "coop";
@@ -119,4 +120,4 @@ export type Education = {
 
 export type SectionId = "about" | "experience" | "projects" | "skills" | "education";
 
-export type SectionConfig = { id: SectionId; label: string };
+export type SectionConfig = { id: SectionId; label: string; title: string };

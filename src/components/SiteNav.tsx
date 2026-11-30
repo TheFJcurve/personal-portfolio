@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FaBars, FaTimes } from "react-icons/fa";
-import { profile, sections } from "@/content";
+import { profile } from "@/content/profile";
+import { sections, TOP_ANCHOR } from "@/content/sections";
 import ThemeToggle from "./ThemeToggle";
+import Icon from "./ui/Icon";
 
 export default function SiteNav() {
   const [open, setOpen] = useState(false);
@@ -32,7 +33,7 @@ export default function SiteNav() {
   return (
     <header className="sticky top-0 z-50 border-b border-ink-200 bg-white/80 backdrop-blur dark:border-ink-700 dark:bg-ink-800/80">
       <nav aria-label="Main" className="mx-auto flex h-(--nav-height) max-w-6xl items-center justify-between px-4 sm:px-8">
-        <a href="#top" className="font-bold hover:text-accent-500">
+        <a href={`#${TOP_ANCHOR}`} className="font-bold hover:text-accent-500">
           {profile.name}
         </a>
 
@@ -55,7 +56,7 @@ export default function SiteNav() {
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? <FaTimes /> : <FaBars />}
+            <Icon name={open ? "close" : "menu"} />
           </button>
         </div>
       </nav>

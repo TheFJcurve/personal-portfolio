@@ -1,14 +1,8 @@
-import { projects } from "@/content";
-import type { Project } from "@/content";
-import { formatPeriod } from "@/lib/format";
-import Section from "../Section";
+import { content, type ResolvedProject } from "@/content";
 import LinkButton from "../ui/LinkButton";
-import Tag from "../ui/Tag";
 
-function ProjectCard({ project }: { project: Project }) {
-  const meta = [project.event ?? project.context, project.period && formatPeriod(project.period)]
-    .filter(Boolean)
-    .join(" · ");
+function ProjectCard({ project }: { project: ResolvedProject }) {
+  const meta = [project.event ?? project.context, project.when].filter(Boolean).join(" · ");
 
   return (
     <article
@@ -26,7 +20,9 @@ function ProjectCard({ project }: { project: Project }) {
 
       <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tech stack">
         {project.stack.flatMap((g) => g.items).slice(0, 10).map((item) => (
-          <Tag key={item}>{item}</Tag>
+          <li key={item} className="rounded-full border border-ink-300 px-2.5 py-0.5 text-xs dark:border-ink-600">
+            {item}
+          </li>
         ))}
       </ul>
 
@@ -93,12 +89,12 @@ function ProjectCard({ project }: { project: Project }) {
 
 export default function Projects() {
   return (
-    <Section id="projects" title="Projects">
+    <>
       <div className="grid gap-6 md:grid-cols-2">
-        {projects.map((p) => (
+        {content.projects.map((p) => (
           <ProjectCard key={p.slug} project={p} />
         ))}
       </div>
-    </Section>
+    </>
   );
 }

@@ -4,13 +4,13 @@ export const experiences = [
   {
     id: "colab",
     company: "CoLab Software",
+    shortName: "CoLab",
     companyUrl: "https://www.colabsoftware.com/",
     companyBlurb:
       "Design review platform for engineering teams, with AI agents (AutoReview) that check CAD and drawings against an organization's standards and lessons learned.",
     role: "Software Developer Co-op",
     location: "St. John's, NL",
     dates: { start: "2026-05", end: "2026-12" },
-    coopTerms: ["COOP5", "COOP6"],
     summary:
       "Owned projects end to end: pitching the value, writing the architecture doc, planning tickets, building, presenting to directors and running test and application-security sessions.",
     highlights: [
@@ -47,7 +47,6 @@ export const experiences = [
     role: "Software Developer Co-op",
     location: "Toronto, ON",
     dates: { start: "2025-09", end: "2025-12" },
-    coopTerms: ["COOP4"],
     summary:
       "One of four developers at an early-stage startup, owning full projects across backend, frontend and infrastructure under HIPAA constraints.",
     highlights: [
@@ -75,11 +74,11 @@ export const experiences = [
   {
     id: "ford",
     company: "Ford Motor Company of Canada",
+    shortName: "Ford",
     companyUrl: "https://www.ford.ca/",
     role: "Software Developer Co-op",
     location: "Waterloo, ON",
     dates: { start: "2024-09", end: "2025-04" },
-    coopTerms: ["COOP2", "COOP3"],
     summary:
       "Built and maintained Bluetooth, CarPlay and Android Auto connectivity in the infotainment system: calls, messages, notifications and navigation across connection states, tested on a physical bench over CAN.",
     highlights: [
@@ -111,10 +110,7 @@ export const experiences = [
   {
     id: "sweat-free-apparel",
     company: "Sweat Free Apparel",
-    coopTerms: ["COOP1"],
     highlights: [],
     stack: [],
   },
 ] as const satisfies readonly Experience[];
-
-export type ExperienceId = (typeof experiences)[number]["id"];

@@ -28,7 +28,6 @@ export const education = {
     {
       id: "1A",
       kind: "study",
-      label: "1A",
       season: "Fall",
       year: 2022,
       courses: [
@@ -42,7 +41,6 @@ export const education = {
     {
       id: "1B",
       kind: "study",
-      label: "1B",
       season: "Winter",
       year: 2023,
       courses: [
@@ -66,7 +64,6 @@ export const education = {
     {
       id: "2A",
       kind: "study",
-      label: "2A",
       season: "Fall",
       year: 2023,
       courses: [
@@ -81,7 +78,6 @@ export const education = {
     {
       id: "2B",
       kind: "study",
-      label: "2B",
       season: "Winter",
       year: 2024,
       courses: [
@@ -95,7 +91,6 @@ export const education = {
     {
       id: "3A",
       kind: "study",
-      label: "3A",
       season: "Spring",
       year: 2024,
       courses: [
@@ -127,7 +122,6 @@ export const education = {
     {
       id: "3B",
       kind: "study",
-      label: "3B",
       season: "Spring",
       year: 2025,
       courses: [
@@ -148,13 +142,28 @@ export const education = {
       courses: [{ code: "ENGL 306A", title: "Introduction to Linguistics" }],
     },
     {
+      id: "4A",
+      kind: "study",
+      season: "Winter",
+      year: 2026,
+      courses: [
+        { code: "CS 488", title: "Introduction to Computer Graphics" },
+        { code: "CS 480", title: "Introduction to Machine Learning" },
+        { code: "CS 486", title: "Introduction to Artificial Intelligence" },
+        { code: "CO 487", title: "Applied Cryptography" },
+        { code: "HIST 236", title: "Law and Society in Middle Ages" },
+      ],
+    },
+    {
       id: "COOP5",
       kind: "coop",
       number: 5,
       experienceId: "colab",
       season: "Spring",
       year: 2026,
-      courses: [],
+      courses: [
+        { code: "CS 456", title: "Computer Networks" },
+      ],
     },
     {
       id: "COOP6",
@@ -163,7 +172,9 @@ export const education = {
       experienceId: "colab",
       season: "Fall",
       year: 2026,
-      courses: [],
+      courses: [
+        { code: "CO 367", title: "Nonlinear Optimization" },
+      ],
     },
   ],
 } as const satisfies Education;

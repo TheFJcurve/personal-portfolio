@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "next-themes";
-import { education, profile } from "@/content";
+import IconSprite from "@/components/ui/IconSprite";
+import { content } from "@/content";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
-const description =
-  "Sargun Singh Bhatti: Computer Science student at the University of Waterloo and software developer. Experience at CoLab Software, Paxos Health and Ford, plus projects in infrastructure, AI agents and full-stack web.";
+const { profile, site } = content;
+const { description } = site;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -35,28 +36,17 @@ export const viewport: Viewport = {
   ],
 };
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  url: profile.siteUrl,
-  email: `mailto:${profile.email}`,
-  image: `${profile.siteUrl}${profile.photo.src}`,
-  jobTitle: "Software Developer",
-  alumniOf: { "@type": "CollegeOrUniversity", name: education.institution },
-  sameAs: profile.socials.filter((s) => s.platform !== "email").map((s) => s.href),
-};
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body className="font-sans">
+        <IconSprite />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           {children}
         </ThemeProvider>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(site.personJsonLd).replace(/</g, "\\u003c") }}
         />
       </body>
     </html>

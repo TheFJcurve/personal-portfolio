@@ -1,10 +1,6 @@
-import type { SectionId } from "@/content";
+import type { SectionConfig } from "@/content";
 
-type Props = {
-  id: SectionId;
-  title: string;
-  children: React.ReactNode;
-};
+type Props = Pick<SectionConfig, "id" | "title"> & { children: React.ReactNode };
 
 export default function Section({ id, title, children }: Props) {
   return (

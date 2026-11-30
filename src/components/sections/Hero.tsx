@@ -1,10 +1,12 @@
 import ExportedImage from "next-image-export-optimizer";
-import { profile } from "@/content";
-import { socialIcons } from "../ui/icons";
+import { content, TOP_ANCHOR } from "@/content";
+import Icon, { socialIcon } from "../ui/Icon";
+
+const { profile } = content;
 
 export default function Hero() {
   return (
-    <div id="top" className="grid items-center gap-8 pt-12 md:grid-cols-2">
+    <div id={TOP_ANCHOR} className="grid items-center gap-8 pt-12 md:grid-cols-2">
       <div className="md:pl-10">
         <h1 className="text-4xl font-bold">{profile.name}</h1>
         <p className="mt-3">
@@ -22,7 +24,6 @@ export default function Hero() {
         </div>
         <ul className="flex gap-5 text-xl">
           {profile.socials.map(({ platform, href, label }) => {
-            const Icon = socialIcons[platform];
             const external = platform !== "email";
             return (
               <li key={platform}>
@@ -32,7 +33,7 @@ export default function Hero() {
                   className="transition hover:text-accent-500"
                   {...(external && { target: "_blank", rel: "noopener noreferrer me" })}
                 >
-                  <Icon aria-hidden />
+                  <Icon name={socialIcon[platform]} />
                 </a>
               </li>
             );

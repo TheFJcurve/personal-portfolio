@@ -210,9 +210,9 @@ export const projects = [
     slug: "cpp-monopoly",
     title: "C++ Monopoly",
     tagline: "Monopoly implemented in C++ with object-oriented design and an XWindows UI.",
-    context: "University course (CS 246)",
+    context: "University course",
     team: "team",
-    period: { label: "University of Waterloo · 2B term" },
+    course: "CS 246",
     description:
       "A complete Monopoly game built for the University of Waterloo's CS 246 Object-Oriented Software Development course.",
     features: [

@@ -1,8 +1,8 @@
-import type { DateRange, Period, YearMonth } from "@/content/types";
+import type { DateRange, Period, YearMonth } from "./types";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-export function formatYearMonth(ym: YearMonth): string {
+function formatYearMonth(ym: YearMonth): string {
   const [year, month] = ym.split("-");
   return `${MONTHS[Number(month) - 1]} ${year}`;
 }

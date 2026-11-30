@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
-import { education, profile } from "@/content";
+import { content } from "@/content";
+
+const { profile, education, site } = content;
 
 export const dynamic = "force-static";
 
@@ -22,9 +24,9 @@ export function GET() {
         }}
       >
         <div style={{ fontSize: 80, fontWeight: 700 }}>{profile.name}</div>
-        <div style={{ fontSize: 40, marginTop: 24, color: "#fc8181" }}>Software Developer</div>
+        <div style={{ fontSize: 40, marginTop: 24, color: "#fc8181" }}>{profile.role}</div>
         <div style={{ fontSize: 32, marginTop: 12, color: "#a0a0a0" }}>{education.institution}</div>
-        <div style={{ fontSize: 28, marginTop: 48, color: "#898989" }}>sargun.ca</div>
+        <div style={{ fontSize: 28, marginTop: 48, color: "#898989" }}>{site.domain}</div>
       </div>
     ),
     size,

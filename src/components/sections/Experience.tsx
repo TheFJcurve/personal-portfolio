@@ -1,10 +1,6 @@
-import { experiences } from "@/content";
-import type { Experience } from "@/content";
-import { formatDateRange } from "@/lib/format";
-import Section from "../Section";
-import Tag from "../ui/Tag";
+import { content, type ResolvedExperience } from "@/content";
 
-function ExperienceCard({ exp }: { exp: Experience }) {
+function ExperienceCard({ exp }: { exp: ResolvedExperience }) {
   return (
     <article className="rounded-2xl border border-accent-600 p-6 text-left transition duration-300 hover:scale-[1.02]">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
@@ -21,7 +17,7 @@ function ExperienceCard({ exp }: { exp: Experience }) {
           {exp.role && <p className="font-semibold text-accent-400">{exp.role}</p>}
         </div>
         <p className="text-sm text-ink-500">
-          {[exp.dates && formatDateRange(exp.dates), exp.location].filter(Boolean).join(" · ")}
+          {[exp.when, exp.location].filter(Boolean).join(" · ")}
         </p>
       </header>
 
@@ -46,7 +42,9 @@ function ExperienceCard({ exp }: { exp: Experience }) {
       {exp.stack.length > 0 && (
         <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tech stack">
           {[...exp.stack, ...(exp.tools ?? [])].map((s) => (
-            <Tag key={s}>{s}</Tag>
+            <li key={s} className="rounded-full border border-ink-300 px-2.5 py-0.5 text-xs dark:border-ink-600">
+              {s}
+            </li>
           ))}
         </ul>
       )}
@@ -56,12 +54,12 @@ function ExperienceCard({ exp }: { exp: Experience }) {
 
 export default function ExperienceSection() {
   return (
-    <Section id="experience" title="Experience">
+    <>
       <div className="space-y-6">
-        {experiences.map((exp) => (
+        {content.experiences.map((exp) => (
           <ExperienceCard key={exp.id} exp={exp} />
         ))}
       </div>
-    </Section>
+    </>
   );
 }
