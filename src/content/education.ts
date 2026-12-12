@@ -1,23 +1,5 @@
 import type { Education } from "./types";
 
-export const subjectColors: Record<string, string> = {
-  CS: "#3b82f6",
-  STAT: "#14b8a6",
-  MATH: "#a855f7",
-  CO: "#d946ef",
-  ENGL: "#f97316",
-  BET: "#38bdf8",
-  ECON: "#22c55e",
-  PSYCH: "#ec4899",
-  ECE: "#e879f9",
-  CHEM: "#9ca3af",
-  CLAS: "#eab308",
-};
-
-export const subjectFallbackColor = "#6b7280";
-
-export const subjectOf = (code: string) => code.split(" ")[0];
-
 export const education = {
   institution: "The University of Waterloo",
   degree: "Bachelor of Computer Science, Honours Co-op",
@@ -175,6 +157,13 @@ export const education = {
       courses: [
         { code: "CO 367", title: "Nonlinear Optimization" },
       ],
+    },
+    {
+      id: "4B",
+      kind: "study",
+      season: "Winter",
+      year: 2027,
+      courses: [],
     },
   ],
 } as const satisfies Education;

@@ -1,75 +1,87 @@
 "use client";
 
+import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
-import { profile } from "@/content/profile";
-import { sections, TOP_ANCHOR } from "@/content/sections";
-import ThemeToggle from "./ThemeToggle";
-import Icon from "./ui/Icon";
 
-export default function SiteNav() {
+const links = [
+  ["about", "About"],
+  ["work", "Work"],
+  ["education", "Education"],
+  ["projects", "Projects"],
+  ["contact", "Contact"],
+] as const;
+
+const iconButton = "inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-rule";
+
+export default function SiteNav({ name }: { name: string }) {
+  const [active, setActive] = useState("about");
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
+  const { resolvedTheme, setTheme } = useTheme();
 
   useEffect(() => {
-    const els = sections
-      .map(({ id }) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
     const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting);
-        if (visible.length > 0) setActive(visible[0].target.id);
-      },
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-40% 0px -55% 0px" },
     );
-    els.forEach((el) => observer.observe(el));
+    links.forEach(([id]) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
     return () => observer.disconnect();
   }, []);
 
-  const linkClass = (id: string) =>
-    `rounded-md px-3 py-2 text-sm font-medium transition hover:text-accent-500 ${
-      active === id ? "text-accent-500" : ""
-    }`;
-
   return (
-    <header className="sticky top-0 z-50 border-b border-ink-200 bg-white/80 backdrop-blur dark:border-ink-700 dark:bg-ink-800/80">
-      <nav aria-label="Main" className="mx-auto flex h-(--nav-height) max-w-6xl items-center justify-between px-4 sm:px-8">
-        <a href={`#${TOP_ANCHOR}`} className="font-bold hover:text-accent-500">
-          {profile.name}
+    <header className="sticky top-0 z-10 border-b border-rule bg-ground/90 backdrop-blur">
+      <div className="mx-auto flex min-h-18 max-w-290 items-center justify-between gap-4 px-5 md:px-10">
+        <a href="#about" className="font-bold no-underline">
+          {name}
         </a>
-
-        <div className="hidden items-center gap-1 md:flex">
-          {sections.map(({ id, label }) => (
-            <a key={id} href={`#${id}`} className={linkClass(id)} aria-current={active === id ? "true" : undefined}>
-              {label}
-            </a>
-          ))}
-          <ThemeToggle />
-        </div>
-
-        <div className="flex items-center md:hidden">
-          <ThemeToggle />
+        <nav aria-label="Sections" className="flex items-center gap-2 md:gap-7">
+          <ul
+            id="site-links"
+            className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-rule bg-ground px-5 pb-3 md:static md:flex md:flex-row md:gap-7 md:border-0 md:bg-transparent md:p-0`}
+          >
+            {links.map(([id, label]) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  onClick={() => setOpen(false)}
+                  aria-current={active === id ? "location" : undefined}
+                  className={`block py-2 text-[15px] no-underline md:py-1 ${active === id ? "font-semibold shadow-[inset_0_-2px_0_var(--red)]" : ""}`}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
           <button
             type="button"
-            className="rounded-md p-2"
+            aria-label="Toggle dark theme"
+            className={iconButton}
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+          >
+            <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path className="dark:hidden" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+              <g className="hidden dark:block">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+              </g>
+            </svg>
+          </button>
+          <button
+            type="button"
+            aria-label={open ? "Close the section menu" : "Open the section menu"}
             aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-controls="site-links"
+            className={`${iconButton} md:hidden`}
             onClick={() => setOpen((o) => !o)}
           >
-            <Icon name={open ? "close" : "menu"} />
+            <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+              <path d={open ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"} />
+            </svg>
           </button>
-        </div>
-      </nav>
-
-      {open && (
-        <div id="mobile-nav" className="flex flex-col border-t border-ink-200 px-4 pb-3 md:hidden dark:border-ink-700">
-          {sections.map(({ id, label }) => (
-            <a key={id} href={`#${id}`} className={linkClass(id)} onClick={() => setOpen(false)}>
-              {label}
-            </a>
-          ))}
-        </div>
-      )}
+        </nav>
+      </div>
     </header>
   );
 }

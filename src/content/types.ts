@@ -1,111 +1,57 @@
-export type LinkKind = "github" | "website" | "devpost" | "video" | "docs" | "other";
-
-export type Link = {
-  label: string;
-  href: string;
-  kind: LinkKind;
-};
-
-export type SocialPlatform = "github" | "linkedin" | "devpost" | "instagram" | "email";
-
-export type Social = {
-  platform: SocialPlatform;
-  href: string;
-  label: string;
-};
+export type Link = { label: string; href: string };
 
 export type YearMonth = `${number}-${"01" | "02" | "03" | "04" | "05" | "06" | "07" | "08" | "09" | "10" | "11" | "12"}`;
 
-export type DateRange = { start: YearMonth; end: YearMonth | "present" };
-
-export type Period = DateRange | { label: string };
-
-export type Feature = { title: string; body: string };
-
-export type StackGroup = { category: string; items: string[] };
+export type DateRange = { start: YearMonth; end: YearMonth };
 
 export type Profile = {
   name: string;
-  headline: string;
   role: string;
+  headline: string;
+  quote: string;
   email: string;
-  bio: string[];
   photo: { src: string; alt: string; width: number; height: number };
-  socials: Social[];
+  socials: Link[];
   siteUrl: string;
 };
 
-export type AboutIcon = "books" | "education" | "projects" | "work";
+export type SkillGroup = { title: string; skills: string[] };
 
-export type AboutCard = { icon: AboutIcon; title: string; lines: string[] };
-
-export type SkillGroup = {
-  id: string;
-  title: string;
-  skills: string[];
-};
+export type Highlight = { title: string; body: string };
 
 export type Experience = {
   id: string;
   company: string;
   shortName?: string;
-  companyUrl?: string;
-  companyBlurb?: string;
-  role?: string;
+  role: string;
   location?: string;
-  dates?: DateRange;
-  summary?: string;
-  highlights: Feature[];
-  stack: string[];
-  tools?: string[];
+  dates: DateRange;
+  note?: string;
   recognition?: string;
+  summary: string;
+  highlights: Highlight[];
+  stack: string[];
 };
 
 export type Project = {
   slug: string;
   title: string;
-  tagline: string;
-  motivation?: string;
-  context: string;
-  event?: string;
-  team: "solo" | "team";
-  period?: Period;
-  course?: string;
-  description: string;
-  features: { heading?: string; items: Feature[] }[];
-  contributions?: string[];
-  stack: StackGroup[];
+  where: string;
   links: Link[];
-  award?: string;
-  featured: boolean;
-  notes?: string[];
+  tagline?: string;
+  stack: string;
+  architecture?: string;
 };
 
-export type Season = "Fall" | "Winter" | "Spring";
+export type Season = "Winter" | "Spring" | "Fall";
 
-export type Course = {
-  code: string;
-  title: string;
-};
+export type Course = { code: string; title: string };
 
-export type StudyTermLabel = "1A" | "1B" | "2A" | "2B" | "3A" | "3B" | "4A" | "4B";
+type TermBase = { id: string; season: Season; year: number; courses: Course[] };
 
-export type TermId = StudyTermLabel | `COOP${number}`;
+export type StudyTerm = TermBase & { kind: "study" };
 
-type TermBase = {
-  id: TermId;
-  season: Season;
-  year: number;
-  courses: Course[];
-};
-
-export type StudyTerm = TermBase & { id: StudyTermLabel; kind: "study" };
-
-export type CoopTerm = TermBase & {
-  kind: "coop";
-  number: number;
-  experienceId: string;
-};
+export type CoopTerm = TermBase & { kind: "coop"; number: number; experienceId: string };
 
 export type Term = StudyTerm | CoopTerm;
 
@@ -117,7 +63,3 @@ export type Education = {
   minors: string[];
   terms: Term[];
 };
-
-export type SectionId = "about" | "experience" | "projects" | "skills" | "education";
-
-export type SectionConfig = { id: SectionId; label: string; title: string };

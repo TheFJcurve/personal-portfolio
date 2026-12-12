@@ -1,28 +1,37 @@
 # sargun.ca
 
-Personal portfolio: a single static page built with Next.js (App Router, static export) and Tailwind CSS, hosted on GitHub Pages.
+Personal portfolio: a single static page built with Next.js (App Router, static export) and Tailwind CSS, hosted on GitHub Pages. Light and dark themes follow the visitor's system setting, with a toggle in the header.
 
 ## Editing content
 
-All content lives in typed data files in `src/content/`. `buildContent` (`src/content/build.ts`) validates it and works out every relation and derived fact, and components read only the result (`content`). A broken reference, such as a co-op term pointing at an unknown job, fails the build. See `GLOSSARY.md` for the terms used.
+All content lives in typed data files in `src/content/`. `buildContent` (`src/content/build.ts`) validates it and works out the derived facts, and components read only the result (`content`). A broken reference, such as a co-op term pointing at an unknown job, fails the build. See `GLOSSARY.md` for the terms used.
 
 | File | What it holds |
 | --- | --- |
-| `profile.ts` | Name, headline, bio, email, socials, About cards |
-| `experience.ts` | Jobs (co-ops), newest first |
-| `projects.ts` | Projects, in display order |
-| `skills.ts` | Skill groups |
-| `education.ts` | Degree, terms (oldest first), courses, subject colours |
-| `sections.ts` | Section order, nav labels and headings |
+| `profile.ts` | Name, intro, story, email, socials |
+| `experience.ts` | Jobs, newest first, with three highlights each |
+| `projects.ts` | Projects in display order; ones with `architecture` are featured |
+| `skills.ts` | Skill groups for the About section |
+| `education.ts` | Degree and terms (oldest first) with their courses |
 | `types.ts` | The data models |
 
-Co-op terms in `education.ts` link to jobs via `experienceId`. That is the only place the link is stored. The About Experience and Education cards, the SEO description and the OG card are derived from the data, so don't hand-write those facts.
+Co-op terms in `education.ts` link to jobs via `experienceId`, the only place that link is stored. Each job's dates and co-op terms, the timeline, the education summary line and the SEO description are derived, so don't hand-write those facts.
+
+## Code
+
+| File | Role |
+| --- | --- |
+| `src/app/page.tsx` | The page: About, Work, Academic Journey, Projects, Contact |
+| `src/components/sections.tsx` | The server-rendered sections |
+| `src/components/SiteNav.tsx` | Client: sticky header, active section, theme toggle, phone menu |
+| `src/components/Timeline.tsx` | Client: the term timeline and its course panel |
+| `src/app/globals.css` | Colour roles for light and dark, the timeline fill animation |
 
 ## Scripts
 
 ```sh
 npm run dev       # local dev server
-npm run build     # static export to out/ + image optimization
+npm run build     # tests, static export to out/, image optimization
 npm start         # serve out/ locally
 npm test          # content validation + derived-fact tests
 npm run lint

@@ -1,38 +1,28 @@
 import { describe, expect, it } from "vitest";
-import { buildContent, ContentError, type RawContent } from "./build";
+import { buildContent, ContentError, formatRange, type RawContent } from "./build";
 import { education } from "./education";
 import { experiences } from "./experience";
-import { personalAboutCards, profile } from "./profile";
+import { profile } from "./profile";
 import { projects } from "./projects";
-import { sections } from "./sections";
 import { skillGroups } from "./skills";
 import type { Education, Experience, Project, Term } from "./types";
 
-const real: RawContent = { profile, personalAboutCards, experiences, projects, skillGroups, education, sections };
+const real: RawContent = { profile, experiences, projects, skillGroups, education };
 
 const job = (id: string, extra: Partial<Experience> = {}): Experience => ({
   id,
   company: `${id} Inc`,
+  role: "Dev",
+  dates: { start: "2023-01", end: "2023-04" },
+  summary: "",
   highlights: [],
   stack: [],
   ...extra,
 });
 
-const project = (slug: string, extra: Partial<Project> = {}): Project => ({
-  slug,
-  title: slug,
-  tagline: "",
-  context: "Personal project",
-  team: "solo",
-  description: "",
-  features: [],
-  stack: [],
-  links: [],
-  featured: false,
-  ...extra,
-});
+const project = (slug: string): Project => ({ slug, title: slug, where: "", links: [], stack: "" });
 
-const study = (id: "1A" | "1B" | "2A", season: Term["season"], year: number, codes: string[] = []): Term => ({
+const study = (id: string, season: Term["season"], year: number, codes: string[] = []): Term => ({
   id,
   kind: "study",
   season,
@@ -55,12 +45,14 @@ const withEducation = (terms: Term[]): Education => ({ ...education, terms });
 function fixture(over: Partial<RawContent> = {}): RawContent {
   return {
     ...real,
-    experiences: [job("acme", { role: "Dev", recognition: "Outstanding evaluation" }), job("globex")],
+    experiences: [job("acme", { shortName: "Acme" }), job("globex", { dates: { start: "2023-05", end: "2024-04" } })],
     projects: [project("one")],
     education: withEducation([
       study("1A", "Fall", 2022, ["CS 135"]),
       coop(1, "globex", "Winter", 2023),
       coop(2, "acme", "Spring", 2023),
+      coop(3, "acme", "Fall", 2023),
+      study("2B", "Winter", 2024),
     ]),
     ...over,
   };
@@ -76,17 +68,9 @@ function problemsOf(raw: RawContent): string[] {
   }
 }
 
-describe("buildContent with the real site content", () => {
+describe("the real site content", () => {
   it("is valid", () => {
     expect(problemsOf(real)).toEqual([]);
-  });
-
-  it("links every co-op term to a job", () => {
-    const { timeline } = buildContent(real);
-    for (const entry of timeline.filter((e) => e.term.kind === "coop")) {
-      expect(entry.experience).toBeDefined();
-      expect(entry.title).toContain(entry.experience!.company);
-    }
   });
 });
 
@@ -110,50 +94,55 @@ describe("validation", () => {
     expect(problemsOf(raw)).toContain("term COOP2 should be co-op number 1, found 2");
   });
 
-  it("rejects a project tied to an unknown course", () => {
-    expect(problemsOf(fixture({ projects: [project("p", { course: "CS 999" })] }))).toContain(
-      'project "p" references unknown course "CS 999"',
-    );
+  it("rejects a job with no co-op term", () => {
+    const raw = fixture({ experiences: [...fixture().experiences, job("initech")] });
+    expect(problemsOf(raw)).toContain('experience "initech" has no co-op term');
   });
 
   it("reports every problem at once", () => {
-    const raw = fixture({
-      projects: [project("x"), project("x", { course: "CS 999" })],
-      education: withEducation([coop(1, "nope", "Fall", 2022)]),
-    });
-    expect(problemsOf(raw)).toHaveLength(3);
+    const raw = fixture({ projects: [project("x"), project("x")], education: withEducation([coop(1, "nope", "Fall", 2022)]) });
+    expect(problemsOf(raw)).toHaveLength(4);
   });
 });
 
 describe("derived facts", () => {
-  const content = buildContent(fixture());
+  const content = buildContent(fixture(), new Date(2023, 9, 15));
 
-  it("puts the newest term first in the timeline", () => {
-    expect(content.timeline.map((e) => e.term.id)).toEqual(["COOP2", "COOP1", "1A"]);
+  it("formats date ranges the way the Work section reads", () => {
+    expect(formatRange({ start: "2026-05", end: "2026-12" })).toBe("May to Dec 2026");
+    expect(formatRange({ start: "2024-09", end: "2025-04" })).toBe("Sep 2024 to Apr 2025");
   });
 
-  it("gives each job its co-op terms and a date when none is stored", () => {
-    const globex = content.experiences.find((e) => e.id === "globex")!;
-    expect(globex.coopTerms.map((t) => t.id)).toEqual(["COOP1"]);
-    expect(globex.when).toBe("Winter 2023");
+  it("lists each job's co-op terms", () => {
+    expect(content.experiences.find((e) => e.id === "acme")!.coopTerms).toBe("Co-op 2 and 3");
+    expect(content.experiences.find((e) => e.id === "globex")!.coopTerms).toBe("Co-op 1");
   });
 
-  it("derives the About experience card from the jobs", () => {
-    const card = content.aboutCards.find((c) => c.title === "Experience")!;
-    expect(card.lines).toEqual(["2 co-op employers", "acme Inc", "1 Outstanding evaluation"]);
+  it("labels timeline terms and marks now and future from the date", () => {
+    const t = content.timeline;
+    expect(t.map((e) => e.short)).toEqual(["F22", "W23", "S23", "F23", "W24"]);
+    expect(t.find((e) => e.now)!.id).toBe("COOP3");
+    expect(t.filter((e) => e.future).map((e) => e.id)).toEqual(["2B"]);
+    expect(t[2].title).toBe("Co-op 2 at Acme, Spring 2023");
+    expect(t[0].title).toBe("1A term, Fall 2022");
   });
 
-  it("dates a course project from the term the course was taken in", () => {
-    const c = buildContent(fixture({ projects: [project("p", { course: "CS 135" })] }));
-    expect(c.projects[0].when).toBe("CS 135 · 1A term, Fall 2022");
-  });
-
-  it("builds the site description and domain from the profile and jobs", () => {
+  it("builds the site description and keeps email out of sameAs", () => {
     expect(content.site.domain).toBe("sargun.ca");
-    expect(content.site.description).toContain(`${profile.role} with experience at acme Inc.`);
+    expect(content.site.description).toContain(`${profile.role} with experience at Acme and globex Inc.`);
+    expect(content.site.personJsonLd.sameAs).not.toContainEqual(expect.stringContaining("mailto:"));
   });
 
-  it("keeps the email out of the structured-data profile links", () => {
-    expect(content.site.personJsonLd.sameAs).not.toContainEqual(expect.stringContaining("mailto:"));
+  it("lists the current job, past employers and skills in the Person data", () => {
+    const ld = buildContent(fixture(), new Date(2023, 2, 15)).site.personJsonLd;
+    expect(ld.worksFor).toEqual([{ "@type": "Organization", name: "acme Inc" }]);
+    expect(ld.alumniOf).toContainEqual({ "@type": "Organization", name: "globex Inc" });
+    expect(ld.knowsAbout).toContain("Python");
+  });
+
+  it("writes the education summary line", () => {
+    expect(content.education.summary).toBe(
+      "Bachelor of Computer Science, Honours Co-op: Artificial Intelligence specialization, with minors in Statistics and in Combinatorics and Optimization. Graduating April 2027.",
+    );
   });
 });

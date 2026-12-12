@@ -18,15 +18,15 @@ export function GET() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#121212",
-          color: "#ededed",
-          borderLeft: "24px solid #c53030",
+          background: "#f2f4f7",
+          color: "#16213a",
+          borderLeft: "24px solid #c62e36",
         }}
       >
         <div style={{ fontSize: 80, fontWeight: 700 }}>{profile.name}</div>
-        <div style={{ fontSize: 40, marginTop: 24, color: "#fc8181" }}>{profile.role}</div>
-        <div style={{ fontSize: 32, marginTop: 12, color: "#a0a0a0" }}>{education.institution}</div>
-        <div style={{ fontSize: 28, marginTop: 48, color: "#898989" }}>{site.domain}</div>
+        <div style={{ fontSize: 40, marginTop: 24, color: "#c62e36" }}>{profile.role}</div>
+        <div style={{ fontSize: 32, marginTop: 12, color: "#4b5567" }}>{education.institution}</div>
+        <div style={{ fontSize: 28, marginTop: 48, color: "#4b5567" }}>{site.domain}</div>
       </div>
     ),
     size,

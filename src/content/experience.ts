@@ -5,112 +5,103 @@ export const experiences = [
     id: "colab",
     company: "CoLab Software",
     shortName: "CoLab",
-    companyUrl: "https://www.colabsoftware.com/",
-    companyBlurb:
-      "Design review platform for engineering teams, with AI agents (AutoReview) that check CAD and drawings against an organization's standards and lessons learned.",
     role: "Software Developer Co-op",
     location: "St. John's, NL",
     dates: { start: "2026-05", end: "2026-12" },
+    recognition: "Outstanding evaluation",
     summary:
-      "Owned projects end to end: pitching the value, writing the architecture doc, planning tickets, building, presenting to directors and running test and application-security sessions.",
+      "Owned projects end to end at a scaleup: pitching the value, writing the architecture doc, planning tickets, building, and presenting to directors.",
     highlights: [
       {
         title: "Enterprise API endpoints",
-        body: "Built backend endpoints in Python with GraphQL and Flask-RESTful over PostgreSQL and Redis for files, workspaces, roles, permissions, users and AutoReview requests, plus the matching frontend toggles and Auth0 single-user-auth permission wiring.",
+        body: "Python, GraphQL and Flask endpoints for files, workspaces, roles and AutoReview, with Auth0 permissions.",
       },
       {
         title: "End-to-end test suite",
-        body: "Created a Bruno E2E suite that spins up Redis, PostgreSQL, the backend, async workers and an AWS mock in a Docker network inside GitHub CI, running every test as a real user. Added a Retool dashboard and alerting workflow for test health, and ran a lunch & learn on it.",
-      },
-      {
-        title: "Enterprise API documentation",
-        body: "Led an auto-generated, always-current API reference rendered with Scalar, refactoring the OpenAPI generator to document filters, sorting, errors, required features and permissions. Reviewed every security edge case with application security.",
+        body: "A Bruno suite that boots the whole backend in Docker inside GitHub CI and runs every test as a real user. I taught it to the engineering team in a lunch and learn.",
       },
       {
         title: "MCP server",
-        body: "Built CoLab's MCP server for agents like Claude, Gemini and ChatGPT: tools, resources and templates with permission checks and validation, backed by unit, contract, integration and end-to-end test suites.",
-      },
-      {
-        title: "AI-assisted workflow",
-        body: "Used Claude Code and custom skills to prototype competing architectures, turn meeting transcripts into Linear tickets, and review code before raising PRs.",
+        body: "Tools, resources and templates for Claude, Gemini and ChatGPT, with permission checks and four layers of tests.",
       },
     ],
-    stack: ["Python", "GraphQL", "Flask", "PostgreSQL", "Redis", "TypeScript", "React", "Docker", "Auth0", "Bruno", "MCP"],
-    tools: ["Linear", "Notion", "Retool", "Datadog", "Slack"],
+    stack: ["Python", "GraphQL", "Flask", "PostgreSQL", "Redis", "React", "Docker", "Auth0", "MCP"],
   },
   {
     id: "paxos",
     company: "Paxos Health",
-    companyUrl: "https://www.paxoshealth.com/",
-    companyBlurb:
-      "AI-powered patient access for medtech, lab diagnostics and DME: building cases, drafting documents and handling complex reimbursement workflows.",
     role: "Software Developer Co-op",
     location: "Toronto, ON",
     dates: { start: "2025-09", end: "2025-12" },
+    recognition: "Outstanding evaluation",
     summary:
-      "One of four developers at an early-stage startup, owning full projects across backend, frontend and infrastructure under HIPAA constraints.",
+      "Big impact full stack developer at an early stage startup, owning full projects across backend, frontend and infrastructure under HIPAA.",
     highlights: [
       {
-        title: "Repository structure & CI",
-        body: "Split the codebase into component repositories with shared packages, cleaned up code smells, and added GitHub CI for code quality and unit tests.",
-      },
-      {
-        title: "Webhooks → Amazon SQS",
-        body: "Replaced webhook events with SQS queues and dead-letter queues across development, staging and production with scoped IAM, so concurrent client requests are never dropped.",
+        title: "Webhooks to AWS SQS",
+        body: "Amazon queues and dead-letter queues across three environments, so concurrent client requests are never dropped.",
       },
       {
         title: "Backend API endpoints",
-        body: "Turned a client's requirements into reusable FastAPI endpoints, wrote the architecture doc, wired them to the React frontend, and secured them with permission checks and tests.",
+        body: "Reusable FastAPI endpoints from a client's requirements, from architecture doc to React frontend.",
       },
       {
-        title: "Cloud & AI",
-        body: "Maintained RDS and EKS, used AWS Textract for document extraction, and worked with Gemini and AWS Bedrock within HIPAA requirements.",
+        title: "Repositories and CI",
+        body: "Split the codebase into component repositories with shared packages, plus CI for quality and tests.",
       },
     ],
-    stack: ["Python", "FastAPI", "TypeScript", "Next.js", "React", "AWS (SQS, RDS, EKS, Textract, Bedrock)", "Kubernetes", "Helm", "PostgreSQL", "Snowflake"],
-    tools: ["Notion", "Slack", "GitHub Actions"],
-    recognition: "Outstanding evaluation",
+    stack: ["Python", "FastAPI", "Next.js", "AWS (SQS, RDS, EKS, Textract, Bedrock)", "Kubernetes", "Helm"],
   },
   {
     id: "ford",
     company: "Ford Motor Company of Canada",
     shortName: "Ford",
-    companyUrl: "https://www.ford.ca/",
     role: "Software Developer Co-op",
     location: "Waterloo, ON",
     dates: { start: "2024-09", end: "2025-04" },
+    recognition: "Outstanding evaluation",
     summary:
-      "Built and maintained Bluetooth, CarPlay and Android Auto connectivity in the infotainment system: calls, messages, notifications and navigation across connection states, tested on a physical bench over CAN.",
+      "Bluetooth, CarPlay and Android Auto connectivity in the infotainment system, tested on a physical bench over CAN.",
     highlights: [
       {
-        title: "Android 12 → 14 migration",
-        body: "Proposed and led the upgrade, applying the required and recommended API changes and removing deprecated code.",
+        title: "Android 12 → 14",
+        body: "Proposed and led the upgrade, applying the required API changes and removing deprecated code.",
       },
       {
-        title: "Gradle-based development",
-        body: "Enabled Gradle builds for the Java/Kotlin code, cutting local build times from about 5 minutes with Soong to about 3 seconds.",
+        title: "Builds in seconds",
+        body: "Gradle builds for the Java and Kotlin code cut local builds from about 5 minutes to about 3 seconds.",
       },
       {
-        title: "CarPlay state machines",
-        body: "Fixed bugs in and redesigned the CarPlay connection state machine to be leaner and more intuitive, contributing UX proposals in architecture meetings.",
-      },
-      {
-        title: "Test coverage 50% → 80%",
-        body: "Raised JUnit coverage on a very large codebase by deciding which behaviour mattered most and writing the tests.",
-      },
-      {
-        title: "CarPlay certification",
-        body: "Learned Apple's CarPlay certification programme and ran the test suite to support QA.",
+        title: "Coverage 50% → 80%",
+        body: "JUnit tests on a very large codebase, chosen by which behaviour mattered most.",
       },
     ],
-    stack: ["Java", "Kotlin", "Android", "Gradle", "JUnit", "Bluetooth", "CarPlay", "Android Auto", "CAN"],
-    tools: ["Android Studio", "Jira", "Confluence", "Teams"],
-    recognition: "Outstanding evaluation",
+    stack: ["Java", "Kotlin", "Android", "Gradle", "JUnit", "Bluetooth", "CarPlay", "Android Auto"],
   },
   {
     id: "sweat-free-apparel",
     company: "Sweat Free Apparel",
-    highlights: [],
-    stack: [],
+    shortName: "Sweat Free",
+    role: "Mobile Application Developer",
+    dates: { start: "2023-06", end: "2023-09" },
+    note: "Android update, Jun 2025",
+    recognition: "Outstanding evaluation",
+    summary:
+      "Managed projects start to end: requirements, design, both apps, testing on real devices and the store releases.",
+    highlights: [
+      {
+        title: "Two native apps",
+        body: "An iOS app in Swift and UIKit and an Android app in Kotlin, both wrapping the online store with native navigation and sharing.",
+      },
+      {
+        title: "Push notifications",
+        body: "Firebase Cloud Messaging and APNs end to end: permissions, registration tokens and notification channels on both platforms.",
+      },
+      {
+        title: "Shipped and maintained",
+        body: "Published on Google Play and submitted to the App Store. In 2025 I moved it to Android 16 and added its first unit tests.",
+      },
+    ],
+    stack: ["Swift", "UIKit", "WebKit", "Kotlin", "Android SDK", "Firebase Cloud Messaging", "APNs", "JUnit", "Mockito", "Robolectric"],
   },
 ] as const satisfies readonly Experience[];

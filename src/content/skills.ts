@@ -1,34 +1,8 @@
 import type { SkillGroup } from "./types";
 
 export const skillGroups = [
-  {
-    id: "full-stack",
-    title: "Full Stack Development",
-    skills: ["TypeScript", "React", "Next.js", "Node.js", "Express", "FastAPI", "Flask", "GraphQL"],
-  },
-  {
-    id: "cloud-infra",
-    title: "Cloud & Infrastructure",
-    skills: ["AWS (SQS, RDS, EKS, Textract)", "Docker", "Kubernetes", "Helm", "GitHub Actions", "Linux"],
-  },
-  {
-    id: "data",
-    title: "Data Management",
-    skills: ["PostgreSQL", "Redis", "MongoDB", "MySQL", "Snowflake", "SQLite", "Pandas", "NumPy"],
-  },
-  {
-    id: "software",
-    title: "Software Development",
-    skills: ["Python", "C/C++", "Java", "Kotlin", "Bash", "Git", "JUnit", "pytest"],
-  },
-  {
-    id: "mobile",
-    title: "Mobile Development",
-    skills: ["Kotlin", "Android Studio", "Swift", "Xcode", "Firebase", "React Native"],
-  },
-  {
-    id: "ai-data-science",
-    title: "AI & Data Science",
-    skills: ["PyTorch", "TensorFlow", "Keras", "scikit-learn", "LangGraph", "MCP", "LLMs", "CNNs"],
-  },
+  { title: "Languages", skills: ["Python", "TypeScript", "Java", "Kotlin", "C", "C++", "Bash", "SQL"] },
+  { title: "Frameworks", skills: ["React", "Next.js", "FastAPI", "Flask", "GraphQL", "Pydantic", "Node.js", "LangGraph", "PyTorch", "Pandas"] },
+  { title: "Cloud and Data", skills: ["AWS (EKS, RDS, SQS, IAM, Bedrock, Textract)", "Docker", "Kubernetes", "Helm", "PostgreSQL", "Redis"] },
+  { title: "Tools", skills: ["Claude Code", "GitHub Actions", "Datadog", "Grafana", "Retool", "Bruno", "JUnit", "Pytest", "Gradle", "Auth0"] },
 ] as const satisfies readonly SkillGroup[];
