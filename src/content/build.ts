@@ -60,10 +60,10 @@ export function buildContent(raw: RawContent, today = new Date()) {
 
   const byId = new Map(raw.experiences.map((e) => [e.id, e]));
   const coops = terms.filter((t) => t.kind === "coop");
-  coops.forEach((t, i) => {
+  const coopNumber = (t: Term) => coops.findIndex((c) => c === t) + 1;
+  for (const t of coops) {
     if (!byId.has(t.experienceId)) problems.push(`term ${t.id} references unknown experience "${t.experienceId}"`);
-    if (t.number !== i + 1) problems.push(`term ${t.id} should be co-op number ${i + 1}, found ${t.number}`);
-  });
+  }
   terms.slice(1).forEach((b, i) => {
     const a = terms[i];
     if (termStart(b) <= termStart(a)) problems.push(`term ${b.id} (${termWhen(b)}) is not after ${a.id} (${termWhen(a)})`);
@@ -78,13 +78,13 @@ export function buildContent(raw: RawContent, today = new Date()) {
   const experiences = raw.experiences.map((e) => ({
     ...e,
     when: formatRange(e.dates),
-    coopTerms: `Co-op ${listJoin(coops.filter((t) => t.experienceId === e.id).map((t) => String(t.number)))}`,
+    coopTerms: `Co-op ${listJoin(coops.filter((t) => t.experienceId === e.id).map((t) => String(coopNumber(t))))}`,
   }));
 
   const current = terms.findLast((t) => termStart(t) <= today);
   const timeline = terms.map((t): TimelineTerm => {
     const employer = t.kind === "coop" ? name(byId.get(t.experienceId)!) : undefined;
-    const label = t.kind === "coop" ? `Co-op ${t.number}` : t.id;
+    const label = t.kind === "coop" ? `Co-op ${coopNumber(t)}` : t.id;
     return {
       id: t.id,
       short: `${t.season[0]}${String(t.year).slice(2)}`,

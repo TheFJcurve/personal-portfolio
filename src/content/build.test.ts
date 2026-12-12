@@ -34,7 +34,6 @@ const study = (id: string, season: Term["season"], year: number, codes: string[]
 const coop = (number: number, experienceId: string, season: Term["season"], year: number): Term => ({
   id: `COOP${number}`,
   kind: "coop",
-  number,
   experienceId,
   season,
   year,
@@ -88,11 +87,6 @@ describe("validation", () => {
   it("rejects terms out of chronological order", () => {
     const raw = fixture({ education: withEducation([study("1B", "Winter", 2023), study("2A", "Fall", 2022)]) });
     expect(problemsOf(raw)).toContain("term 2A (Fall 2022) is not after 1B (Winter 2023)");
-  });
-
-  it("rejects co-op numbers that skip", () => {
-    const raw = fixture({ education: withEducation([coop(2, "acme", "Fall", 2022)]) });
-    expect(problemsOf(raw)).toContain("term COOP2 should be co-op number 1, found 2");
   });
 
   it("rejects a job with no co-op term", () => {

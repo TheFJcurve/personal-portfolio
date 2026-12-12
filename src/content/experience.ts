@@ -11,22 +11,22 @@ export const experiences = [
     dates: { start: "2026-05", end: "2026-12" },
     recognition: "Outstanding evaluation",
     summary:
-      "Owned projects end to end at a scaleup: pitching the value, writing the architecture doc, planning tickets, building, and presenting to directors.",
+      "Owned projects end to end at a scaleup and led two of them: pitching the value, writing the architecture doc, planning tickets, building, and presenting to directors. Over 100 merged PRs across the Enterprise API, its docs and the MCP server.",
     highlights: [
       {
-        title: "Enterprise API endpoints",
-        body: "Python, GraphQL and Flask endpoints for files, workspaces, roles and AutoReview, with Auth0 permissions.",
+        title: "Enterprise API",
+        body: "Added endpoints, including the first to run AI drawing reviews. Led the docs upgrade from Swagger UI to a searchable Scalar portal, then set up the infrastructure to serve them publicly at developer.colabsoftware.com.",
       },
       {
         title: "End-to-end test suite",
-        body: "A Bruno suite that boots the whole backend in Docker inside GitHub CI and runs every test as a real user. I taught it to the engineering team in a lunch and learn.",
+        body: "A Bruno suite of 175 requests that boots the whole backend in Docker inside GitHub CI and runs every test as a real user. I taught it in a lunch and learn, and other teams have since grown it to about 230 requests.",
       },
       {
         title: "MCP server",
-        body: "Tools, resources and templates for Claude, Gemini and ChatGPT, with permission checks and four layers of tests.",
+        body: "Resources, tools and four tiers of tests for the server that lets Claude, Gemini and ChatGPT act in CoLab for a signed-in user, plus usage telemetry in Datadog.",
       },
     ],
-    stack: ["Python", "GraphQL", "Flask", "PostgreSQL", "Redis", "React", "Docker", "Auth0", "MCP"],
+    stack: ["Python", "Flask", "PostgreSQL", "Redis", "TypeScript", "React", "Docker", "GitHub Actions", "Bruno", "Scalar", "FastMCP", "Auth0", "Datadog"],
   },
   {
     id: "paxos",
@@ -103,7 +103,7 @@ export const experiences = [
       },
       {
         title: "Shipped and maintained",
-        body: "Published on Google Play and submitted to the App Store. In 2025 I moved it to Android 16 and added its first unit tests.",
+        body: "Published on Google Play and submitted to the App Store. In 2025 I moved it to Android 16 and added its first unit tests, then released version 1.1.",
       },
     ],
     stack: ["Swift", "UIKit", "WebKit", "Kotlin", "Android SDK", "Firebase Cloud Messaging", "APNs", "JUnit", "Mockito", "Robolectric"],

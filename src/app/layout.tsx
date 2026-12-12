@@ -8,12 +8,11 @@ const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-instrument", display: "swap" });
 
 const { profile, site } = content;
-const { description } = site;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title: { default: profile.name, template: `%s | ${profile.name}` },
-  description,
+  description: site.description,
   alternates: { canonical: "/" },
   authors: [{ name: profile.name, url: profile.siteUrl }],
   openGraph: {

@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: {
     loader: "custom",
-    imageSizes: [128, 256],
-    deviceSizes: [640],
+    imageSizes: [128, 256, 384],
+    deviceSizes: [448],
   },
   transpilePackages: ["next-image-export-optimizer"],
   env: {

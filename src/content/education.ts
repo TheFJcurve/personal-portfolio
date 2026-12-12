@@ -37,7 +37,6 @@ export const education = {
     {
       id: "COOP1",
       kind: "coop",
-      number: 1,
       experienceId: "sweat-free-telecom",
       season: "Spring",
       year: 2023,
@@ -86,7 +85,6 @@ export const education = {
     {
       id: "COOP2",
       kind: "coop",
-      number: 2,
       experienceId: "ford",
       season: "Fall",
       year: 2024,
@@ -95,7 +93,6 @@ export const education = {
     {
       id: "COOP3",
       kind: "coop",
-      number: 3,
       experienceId: "ford",
       season: "Winter",
       year: 2025,
@@ -117,7 +114,6 @@ export const education = {
     {
       id: "COOP4",
       kind: "coop",
-      number: 4,
       experienceId: "paxos",
       season: "Fall",
       year: 2025,
@@ -139,7 +135,6 @@ export const education = {
     {
       id: "COOP5",
       kind: "coop",
-      number: 5,
       experienceId: "colab",
       season: "Spring",
       year: 2026,
@@ -150,7 +145,6 @@ export const education = {
     {
       id: "COOP6",
       kind: "coop",
-      number: 6,
       experienceId: "colab",
       season: "Fall",
       year: 2026,

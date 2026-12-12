@@ -50,7 +50,7 @@ export type Course = { code: string; title: string };
 
 type TermBase = { id: string; season: Season; year: number; courses: Course[] };
 
-export type Term = (TermBase & { kind: "study" }) | (TermBase & { kind: "coop"; number: number; experienceId: string });
+export type Term = (TermBase & { kind: "study" }) | (TermBase & { kind: "coop"; experienceId: string });
 
 export type Education = {
   institution: string;

@@ -9,6 +9,7 @@ const h2 = "mb-10 text-[40px] font-bold leading-[1.1] tracking-[-0.015em]";
 const row = "flex flex-wrap gap-x-12 gap-y-6 border-t border-rule py-10";
 const meta = "flex flex-[0_0_15rem] flex-col gap-1 text-[15px]";
 const body = "min-w-0 flex-[999_1_35rem]";
+const h3 = "text-[28px] leading-[1.2] font-bold";
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
@@ -100,7 +101,8 @@ export function Work() {
       {experiences.map((j) => (
         <article key={j.id} className={`${row} last:border-b`}>
           <div className={meta}>
-            <ExportedImage src={j.logo} alt={`${j.company} logo`} width={156} height={156} unoptimized className="mb-3 size-39 rounded-xl ring-1 ring-rule" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized webp; plain img stays lazy */}
+            <img src={j.logo} alt={`${j.company} logo`} width={156} height={156} loading="lazy" decoding="async" className="mb-3 size-39 rounded-xl ring-1 ring-rule" />
             <span className="font-semibold">{j.when}</span>
             {[j.location, j.coopTerms, j.note].filter(Boolean).map((m) => (
               <span key={m} className="text-muted">
@@ -109,7 +111,7 @@ export function Work() {
             ))}
           </div>
           <div className={body}>
-            <h3 className="text-[28px] leading-[1.2] font-bold">{j.company}</h3>
+            <h3 className={h3}>{j.company}</h3>
             <p className="mt-1 text-muted">{j.role}</p>
             {j.recognition && (
               <p className="mt-3.5 flex items-center gap-2 text-[15px] font-semibold">
@@ -131,7 +133,7 @@ export function Work() {
 
 export function Education() {
   return (
-    <Section id="education" title="Academic Journey">
+    <Section id="education" title="Education">
       <Timeline terms={timeline} />
     </Section>
   );
@@ -209,7 +211,7 @@ export function Projects() {
               <Links links={p.links} />
             </div>
             <div className={body}>
-              <h3 className="text-[28px] leading-[1.2] font-bold">{p.title}</h3>
+              <h3 className={h3}>{p.title}</h3>
               <p className="mt-3 max-w-[40em] text-lg">{p.tagline}</p>
               <Facets items={facets(p)} />
             </div>
