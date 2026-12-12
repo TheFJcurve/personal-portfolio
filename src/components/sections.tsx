@@ -62,6 +62,7 @@ export function About() {
           width={profile.photo.width}
           height={profile.photo.height}
           priority
+          sizes="(min-width: 768px) 220px, 120px"
           className="size-30 rounded-xl bg-slot object-cover md:size-55"
         />
         <div className="max-w-[42em] min-w-0 flex-[999_1_32rem]">
@@ -78,7 +79,7 @@ export function About() {
             ))}
           </dl>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
-            <a href={`mailto:${profile.email}`} className={`${button} bg-ink text-on-ink hover:text-on-ink`}>
+            <a href={`mailto:${profile.email}`} className={`${button} bg-ink text-on-ink`}>
               Email me
             </a>
             {profile.socials.map((s) => (
@@ -99,6 +100,7 @@ export function Work() {
       {experiences.map((j) => (
         <article key={j.id} className={`${row} last:border-b`}>
           <div className={meta}>
+            <ExportedImage src={j.logo} alt={`${j.company} logo`} width={156} height={156} unoptimized className="mb-3 size-39 rounded-xl ring-1 ring-rule" />
             <span className="font-semibold">{j.when}</span>
             {[j.location, j.coopTerms, j.note].filter(Boolean).map((m) => (
               <span key={m} className="text-muted">
@@ -242,7 +244,7 @@ export function Contact() {
       <h2 id="contact-title" className="max-w-[14em] text-4xl leading-[1.08] font-bold tracking-[-0.02em] md:text-[52px]">
         Have a role or a project in mind? Write to me.
       </h2>
-      <a href={`mailto:${profile.email}`} className={`${button} mt-8 min-h-13 bg-red px-7 text-lg text-white hover:text-white`}>
+      <a href={`mailto:${profile.email}`} className={`${button} mt-8 min-h-13 bg-red px-7 text-lg text-white`}>
         Email me
       </a>
     </section>

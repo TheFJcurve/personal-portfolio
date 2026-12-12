@@ -6,7 +6,6 @@ import { profile } from "./profile";
 import { projects } from "./projects";
 import { skillGroups } from "./skills";
 
-export type { Content, Job, TimelineTerm } from "./build";
 export * from "./types";
 
 export const content = buildContent({ profile, experiences, projects, skillGroups, education });

@@ -20,13 +20,9 @@ export const metadata: Metadata = {
     type: "profile",
     url: "/",
     siteName: profile.name,
-    title: profile.name,
-    description,
     locale: "en_CA",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: `${profile.name}: ${profile.headline}` }],
   },
-  twitter: { card: "summary_large_image", title: profile.name, description, images: ["/og.png"] },
-  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

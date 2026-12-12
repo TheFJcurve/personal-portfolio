@@ -7,9 +7,9 @@ const cellBase =
   "flex min-h-11 w-full items-center justify-between rounded-md px-3.5 text-left md:h-24 md:min-h-0 md:flex-col md:p-2.5";
 
 export default function Timeline({ terms }: { terms: TimelineTerm[] }) {
-  const [open, setOpen] = useState(() => terms.findLast((t) => !t.employer && !t.future && t.courses.length > 0)?.id ?? null);
+  const hasCourses = (t: TimelineTerm) => t.courses.length > 0;
+  const [open, setOpen] = useState(() => terms.findLast((t) => !t.employer && hasCourses(t))?.id ?? null);
   const n = terms.length;
-  const hasCourses = (t: TimelineTerm) => !t.future && t.courses.length > 0;
 
   return (
     <ol aria-label="Terms at Waterloo" className="flex flex-col gap-1.5 md:grid md:grid-cols-14">

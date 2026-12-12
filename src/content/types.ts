@@ -23,6 +23,7 @@ export type Experience = {
   id: string;
   company: string;
   shortName?: string;
+  logo: string;
   role: string;
   location?: string;
   dates: DateRange;
@@ -49,11 +50,7 @@ export type Course = { code: string; title: string };
 
 type TermBase = { id: string; season: Season; year: number; courses: Course[] };
 
-export type StudyTerm = TermBase & { kind: "study" };
-
-export type CoopTerm = TermBase & { kind: "coop"; number: number; experienceId: string };
-
-export type Term = StudyTerm | CoopTerm;
+export type Term = (TermBase & { kind: "study" }) | (TermBase & { kind: "coop"; number: number; experienceId: string });
 
 export type Education = {
   institution: string;

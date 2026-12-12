@@ -5,8 +5,6 @@ const { profile, education, site } = content;
 
 export const dynamic = "force-static";
 
-const size = { width: 1200, height: 630 };
-
 export function GET() {
   return new ImageResponse(
     (
@@ -29,6 +27,6 @@ export function GET() {
         <div style={{ fontSize: 28, marginTop: 48, color: "#4b5567" }}>{site.domain}</div>
       </div>
     ),
-    size,
+    { width: 1200, height: 630 },
   );
 }

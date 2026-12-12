@@ -12,6 +12,7 @@ const real: RawContent = { profile, experiences, projects, skillGroups, educatio
 const job = (id: string, extra: Partial<Experience> = {}): Experience => ({
   id,
   company: `${id} Inc`,
+  logo: "",
   role: "Dev",
   dates: { start: "2023-01", end: "2023-04" },
   summary: "",

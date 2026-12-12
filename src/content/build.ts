@@ -8,8 +8,6 @@ export type RawContent = {
   education: Education;
 };
 
-export type Job = Experience & { when: string; coopTerms: string };
-
 export type TimelineTerm = {
   id: string;
   short: string;
@@ -21,16 +19,6 @@ export type TimelineTerm = {
   future: boolean;
 };
 
-export type Content = {
-  profile: Profile;
-  site: { domain: string; description: string; personJsonLd: Record<string, unknown> };
-  experiences: Job[];
-  projects: readonly Project[];
-  skillGroups: readonly SkillGroup[];
-  education: Education & { summary: string };
-  timeline: TimelineTerm[];
-};
-
 export class ContentError extends Error {
   constructor(readonly problems: string[]) {
     super(`Invalid content:\n${problems.map((p) => `  - ${p}`).join("\n")}`);
@@ -39,21 +27,20 @@ export class ContentError extends Error {
 }
 
 const START_MONTH: Record<Season, number> = { Winter: 0, Spring: 4, Fall: 8 };
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const LONG_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 const parse = (ym: YearMonth) => ({ year: Number(ym.slice(0, 4)), month: Number(ym.slice(5)) - 1 });
 const termStart = (t: Term) => new Date(t.year, START_MONTH[t.season]);
 const termWhen = (t: Term) => `${t.season} ${t.year}`;
-const listJoin = (items: string[]) =>
-  items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+const listJoin = (items: string[]) => new Intl.ListFormat("en-GB").format(items);
+const monthName = (year: number, month: number, style: "short" | "long" = "short") =>
+  new Date(year, month).toLocaleString("en", { month: style });
 
 export function formatRange({ start, end }: DateRange): string {
   const a = parse(start);
   const b = parse(end);
   return a.year === b.year
-    ? `${MONTHS[a.month]} to ${MONTHS[b.month]} ${b.year}`
-    : `${MONTHS[a.month]} ${a.year} to ${MONTHS[b.month]} ${b.year}`;
+    ? `${monthName(a.year, a.month)} to ${monthName(b.year, b.month)} ${b.year}`
+    : `${monthName(a.year, a.month)} ${a.year} to ${monthName(b.year, b.month)} ${b.year}`;
 }
 
 function duplicates(values: readonly string[]): string[] {
@@ -61,7 +48,7 @@ function duplicates(values: readonly string[]): string[] {
   return [...new Set(values.filter((v) => seen.has(v) || !seen.add(v)))];
 }
 
-export function buildContent(raw: RawContent, today = new Date()): Content {
+export function buildContent(raw: RawContent, today = new Date()) {
   const { profile, education } = raw;
   const terms = education.terms;
   const problems: string[] = [];
@@ -94,8 +81,7 @@ export function buildContent(raw: RawContent, today = new Date()): Content {
     coopTerms: `Co-op ${listJoin(coops.filter((t) => t.experienceId === e.id).map((t) => String(t.number)))}`,
   }));
 
-  const started = terms.filter((t) => termStart(t) <= today);
-  const current = started.at(-1);
+  const current = terms.findLast((t) => termStart(t) <= today);
   const timeline = terms.map((t): TimelineTerm => {
     const employer = t.kind === "coop" ? name(byId.get(t.experienceId)!) : undefined;
     const label = t.kind === "coop" ? `Co-op ${t.number}` : t.id;
@@ -105,7 +91,7 @@ export function buildContent(raw: RawContent, today = new Date()): Content {
       label,
       employer,
       title: employer ? `${label} at ${employer}, ${termWhen(t)}` : `${label} term, ${termWhen(t)}`,
-      courses: t.courses,
+      courses: termStart(t) > today ? [] : t.courses,
       now: t === current,
       future: termStart(t) > today,
     };
@@ -115,7 +101,7 @@ export function buildContent(raw: RawContent, today = new Date()): Content {
   const isCurrent = (e: Experience) => e.dates.start <= month && month <= e.dates.end;
   const org = (e: Experience) => ({ "@type": "Organization", name: e.company });
   const end = parse(education.dates.end);
-  const summary = `${education.degree}: ${listJoin(education.specializations)} specialization, with minors in ${education.minors.join(" and in ")}. Graduating ${LONG_MONTHS[end.month]} ${end.year}.`;
+  const summary = `${education.degree}: ${listJoin(education.specializations)} specialization, with minors in ${education.minors.join(" and in ")}. Graduating ${monthName(end.year, end.month, "long")} ${end.year}.`;
 
   return {
     profile,

@@ -38,7 +38,7 @@ export const education = {
       id: "COOP1",
       kind: "coop",
       number: 1,
-      experienceId: "sweat-free-apparel",
+      experienceId: "sweat-free-telecom",
       season: "Spring",
       year: 2023,
       courses: [{ code: "STAT 231", title: "Statistics" }],
