@@ -197,6 +197,43 @@ export const projects = [
     ],
   },
   {
+    slug: "watopoly",
+    title: "Watopoly",
+    where: "CS 246 final project",
+    links: [],
+    tagline:
+      "A Waterloo-themed Monopoly for up to eight players in C++20: 25 classes, where every board square inherits from one abstract Building and an X11 view redraws the board on every move.",
+    stack: "C++20, STL, smart pointers, Xlib (X11), GNU Make, UML",
+    architecture:
+      "Model-view-controller: Game parses commands, Board owns every rule, and an X11 view redraws when the board notifies it. Players and squares reach the board only through narrow observer interfaces, never the Board class.",
+    media: [
+      {
+        kind: "image",
+        src: "/projects/watopoly/board.webp",
+        alt: "The Watopoly board in an X11 window: 40 Waterloo buildings coloured by monopoly, with six player tokens, two sharing PHYS and one in the DC Tims Line.",
+        caption: "The X11 board, coloured by monopoly and redrawn whenever the game state changes.",
+        width: 1000,
+        height: 1000,
+      },
+      {
+        kind: "image",
+        src: "/projects/watopoly/terminal.webp",
+        alt: "A terminal session where players roll fixed dice, buy AL and MKV, pay tuition, trade EV2 for OPT and pay residence rent.",
+        caption: "Play is by command. Testing mode takes fixed dice rolls, so every run can be reproduced.",
+        width: 1280,
+        height: 650,
+      },
+      {
+        kind: "image",
+        src: "/projects/watopoly/uml.webp",
+        alt: "Class diagram: Game, Board and GraphicsDisplay as controller, model and view, three subject and observer pairs, and a Building hierarchy with eleven kinds of square.",
+        caption: "The class design, simplified from our final UML: three observer pairs and one Building hierarchy.",
+        width: 1280,
+        height: 614,
+      },
+    ],
+  },
+  {
     slug: "p2p-file-sharing",
     title: "Peer-to-Peer File Sharing",
     where: "Hack the Hill 2024, Ciena Challenge",
@@ -206,13 +243,6 @@ export const projects = [
       { label: "Watch the demo", href: "https://www.youtube.com/watch?v=XhBru4Foa6Y" },
     ],
     stack: "Python, Flask, UDP sockets, threads, Next.js. Unit tests with coverage, and CI that fails below a Pylint score of 7.0.",
-  },
-  {
-    slug: "cpp-monopoly",
-    title: "C++ Monopoly",
-    where: "CS 246, full marks",
-    links: [],
-    stack: "C++ and XWindows, built with object-oriented design.",
   },
   {
     slug: "parivartan",
