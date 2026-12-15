@@ -10,10 +10,12 @@ All content lives in typed data files in `src/content/`. `buildContent` (`src/co
 | --- | --- |
 | `profile.ts` | Name, intro, story, email, socials |
 | `experience.ts` | Jobs, newest first, with three highlights each |
-| `projects.ts` | Projects in display order; ones with `architecture` are featured |
+| `projects.ts` | Projects in display order; ones with `architecture` are featured, and featured ones with `media` get a slideshow |
 | `skills.ts` | Skill groups for the About section |
 | `education.ts` | Degree and terms (oldest first) with their courses |
 | `types.ts` | The data models |
+
+Slideshow images and videos live in `public/projects/<slug>/`. Use pre-sized WebP for images (about 1280 px wide) and MP4 or WebM with a WebP `poster` still for videos. Each image or poster needs a 480×300 thumbnail beside it named `<name>-thumb.webp`; a test fails if a file is missing or outside its project's folder.
 
 Co-op terms in `education.ts` link to jobs via `experienceId`, the only place that link is stored. Each job's dates and co-op terms, the timeline, the education summary line and the SEO description are derived, so don't hand-write those facts.
 

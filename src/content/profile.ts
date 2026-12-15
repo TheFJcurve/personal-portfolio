@@ -14,5 +14,6 @@ export const profile = {
     { label: "Devpost", href: "https://devpost.com/sargunbhatti27" },
     { label: "Instagram", href: "https://www.instagram.com/sargun.s.bhatti/" },
   ],
+  resume: "/sargun-bhatti-soft-dev.pdf",
   siteUrl: "https://sargun.ca",
 } as const satisfies Profile;

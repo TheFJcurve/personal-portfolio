@@ -2,6 +2,7 @@
 
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
+import { iconButton } from "./ui";
 
 const links = [
   ["about", "About"],
@@ -11,7 +12,6 @@ const links = [
   ["contact", "Contact"],
 ] as const;
 
-const iconButton = "inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-rule";
 
 export default function SiteNav({ name }: { name: string }) {
   const [active, setActive] = useState("about");

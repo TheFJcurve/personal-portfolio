@@ -10,6 +10,7 @@ export type Profile = {
   headline: string;
   quote: string;
   email: string;
+  resume: string;
   photo: { src: string; alt: string; width: number; height: number };
   socials: Link[];
   siteUrl: string;
@@ -34,6 +35,14 @@ export type Experience = {
   stack: string[];
 };
 
+type SlideBase = { src: string; alt: string; caption: string; width: number; height: number };
+
+export type ImageSlide = SlideBase & { kind: "image" };
+
+export type VideoSlide = SlideBase & { kind: "video"; poster: string };
+
+export type Media = ImageSlide | VideoSlide;
+
 export type Project = {
   slug: string;
   title: string;
@@ -42,6 +51,7 @@ export type Project = {
   tagline?: string;
   stack: string;
   architecture?: string;
+  media?: Media[];
 };
 
 export type Season = "Winter" | "Spring" | "Fall";

@@ -1,8 +1,10 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { buildContent, ContentError, formatRange, type RawContent } from "./build";
 import { education } from "./education";
 import { experiences } from "./experience";
 import { profile } from "./profile";
+import { thumbnailPath } from "./media";
 import { projects } from "./projects";
 import { skillGroups } from "./skills";
 import type { Education, Experience, Project, Term } from "./types";
@@ -74,6 +76,25 @@ describe("the real site content", () => {
   });
 });
 
+describe("project media files", () => {
+  const files = (projects as readonly Project[]).flatMap((p) =>
+    (p.media ?? []).flatMap((slide) => {
+      const files = slide.kind === "video" ? [slide.src, slide.poster] : [slide.src];
+      return [...files, thumbnailPath(slide)].map((file): [string, string] => [p.slug, file]);
+    }),
+  );
+
+  it("names every image and poster .webp, so each has a separate -thumb.webp", () => {
+    const stills = (projects as readonly Project[]).flatMap((p) => (p.media ?? []).map((slide) => (slide.kind === "video" ? slide.poster : slide.src)));
+    for (const still of stills) expect(still).toMatch(/\.webp$/);
+  });
+
+  it.each(files)("%s: %s is in public/projects/<slug>/", (slug, file) => {
+    expect(file.startsWith(`/projects/${slug}/`)).toBe(true);
+    expect(existsSync(`public${file}`)).toBe(true);
+  });
+});
+
 describe("validation", () => {
   it("rejects a co-op term pointing at an unknown job", () => {
     const raw = fixture({ education: withEducation([coop(1, "initech", "Fall", 2022)]) });
@@ -82,6 +103,13 @@ describe("validation", () => {
 
   it("rejects duplicate project slugs", () => {
     expect(problemsOf(fixture({ projects: [project("x"), project("x")] }))).toContain('duplicate project slug "x"');
+  });
+
+  it("rejects media on a project that is not featured", () => {
+    const media = [{ kind: "image" as const, src: "/a.webp", alt: "a", caption: "a", width: 1, height: 1 }];
+    expect(problemsOf(fixture({ projects: [{ ...project("x"), media }] }))).toContain(
+      'project "x" has media but is not featured, so it would not show',
+    );
   });
 
   it("rejects terms out of chronological order", () => {

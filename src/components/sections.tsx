@@ -1,5 +1,6 @@
 import ExportedImage from "next-image-export-optimizer";
 import { content, type Highlight, type Project } from "@/content";
+import MediaPreview from "./MediaPreview";
 import Timeline from "./Timeline";
 
 const { profile, education, skillGroups, experiences, projects, timeline } = content;
@@ -51,6 +52,9 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="pt-16 pb-18 md:pt-26">
       <h1 id="about-title" className="max-w-[17em] text-4xl leading-[1.08] font-semibold tracking-[-0.02em] md:text-[64px] md:leading-[1.06]">
+        <span className="mb-4 block text-lg font-bold tracking-normal text-muted md:text-xl">
+          {profile.name} | {profile.role}
+        </span>{" "}
         I use <em className="font-serif text-[1.12em] font-normal tracking-normal">technology</em> to make lives{" "}
         <span className="text-red">easier</span>, so people can{" "}
         <u className="decoration-[0.07em] underline-offset-[0.12em]">focus</u> on what they do{" "}
@@ -83,11 +87,16 @@ export function About() {
             <a href={`mailto:${profile.email}`} className={`${button} bg-ink text-on-ink`}>
               Email me
             </a>
-            {profile.socials.map((s) => (
-              <a key={s.href} href={s.href}>
-                {s.label}
-              </a>
-            ))}
+            <a href={profile.resume} className={`${button} border border-ink`}>
+              Resume (PDF)
+            </a>
+            <div className="flex gap-x-4 whitespace-nowrap max-[359px]:flex-wrap sm:gap-x-6">
+              {profile.socials.map((s) => (
+                <a key={s.href} href={s.href}>
+                  {s.label}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -152,7 +161,7 @@ const stacks = [
 
 function HomeServerDiagram() {
   return (
-    <figure aria-label="How the home server is laid out" className="flex min-w-0 flex-[1.4_1_32rem] flex-col gap-3 rounded-[10px] border-[1.5px] border-ink bg-surface p-5 text-sm">
+    <figure aria-label="How the home server is laid out" className="@container flex w-full min-w-0 flex-col gap-3 rounded-[10px] border-[1.5px] border-ink bg-surface p-5 text-sm">
       <figcaption className="flex justify-between font-bold">
         Arch Linux box <span className="font-medium text-muted">Some of the 15 stacks</span>
       </figcaption>
@@ -162,7 +171,7 @@ function HomeServerDiagram() {
         <b className="font-semibold">Authentik</b>
         <span>single sign-on</span>
       </div>
-      <ul className="grid grid-cols-2 gap-2 text-[13px] leading-[1.3] sm:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-2 text-[13px] leading-[1.3] @lg:grid-cols-4">
         {stacks.map(([role, service]) => (
           <li key={role} className="rounded-md border border-rule p-2.5">
             <b className="block">{role}</b>
@@ -190,17 +199,19 @@ export function Projects() {
     <Section id="projects" title="Projects">
       {featured.map((p) =>
         p.slug === "home-server" ? (
-          <article key={p.slug} className="pb-12">
+          <article key={p.slug} className="border-t border-rule py-10">
             <div className="flex flex-wrap items-start gap-x-16 gap-y-10">
+              <div className="flex min-w-0 flex-[1.4_1_32rem]">
+                <HomeServerDiagram />
+              </div>
               <div className="min-w-0 flex-[1_1_21rem]">
-                <h3 className="text-[32px] leading-[1.15] font-bold">{p.title}</h3>
-                <p className="mt-1.5 text-[15px] text-muted">{p.where}</p>
-                <p className="mt-3.5 text-[19px]">{p.tagline}</p>
+                <h3 className={h3}>{p.title}</h3>
+                <p className="mt-1.5 text-[15px] font-semibold">{p.where}</p>
+                <p className="mt-3.5 text-lg">{p.tagline}</p>
                 <p className="mt-6">
                   <Links links={p.links} />
                 </p>
               </div>
-              <HomeServerDiagram />
             </div>
             <Facets items={facets(p)} />
           </article>
@@ -209,6 +220,7 @@ export function Projects() {
             <div className={meta}>
               <span className="font-semibold">{p.where}</span>
               <Links links={p.links} />
+              {p.media?.length ? <MediaPreview title={p.title} media={p.media} /> : null}
             </div>
             <div className={body}>
               <h3 className={h3}>{p.title}</h3>
@@ -223,16 +235,15 @@ export function Projects() {
         {smaller.map((p) => (
           <li key={p.slug} className="border-b border-rule py-4">
             <div className="flex flex-wrap justify-between gap-x-6 gap-y-1">
-              {p.links[0] ? (
-                <a href={p.links[0].href} className="font-semibold">
-                  {p.title}
-                </a>
-              ) : (
-                <span className="font-semibold">{p.title}</span>
-              )}
+              <span className="font-semibold">{p.title}</span>
               <span className="text-[15px] text-muted">{p.where}</span>
             </div>
             <p className="mt-1 text-[15px] text-muted">{p.stack}</p>
+            {p.links.length > 0 && (
+              <div className="mt-2">
+                <Links links={p.links} />
+              </div>
+            )}
           </li>
         ))}
       </ul>
@@ -246,9 +257,14 @@ export function Contact() {
       <h2 id="contact-title" className="max-w-[14em] text-4xl leading-[1.08] font-bold tracking-[-0.02em] md:text-[52px]">
         Have a role or a project in mind? Write to me.
       </h2>
-      <a href={`mailto:${profile.email}`} className={`${button} mt-8 min-h-13 bg-red px-7 text-lg text-white`}>
-        Email me
-      </a>
+      <div className="mt-8 flex flex-wrap gap-4">
+        <a href={`mailto:${profile.email}`} className={`${button} min-h-13 bg-red px-7 text-lg text-white`}>
+          Email me
+        </a>
+        <a href={profile.resume} className={`${button} min-h-13 border border-ink px-7 text-lg`}>
+          Resume (PDF)
+        </a>
+      </div>
     </section>
   );
 }

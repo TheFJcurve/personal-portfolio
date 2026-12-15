@@ -57,6 +57,9 @@ export function buildContent(raw: RawContent, today = new Date()) {
   check("experience id", raw.experiences.map((e) => e.id));
   check("project slug", raw.projects.map((p) => p.slug));
   check("term id", terms.map((t) => t.id));
+  for (const p of raw.projects) {
+    if (p.media?.length && !p.architecture) problems.push(`project "${p.slug}" has media but is not featured, so it would not show`);
+  }
 
   const byId = new Map(raw.experiences.map((e) => [e.id, e]));
   const coops = terms.filter((t) => t.kind === "coop");

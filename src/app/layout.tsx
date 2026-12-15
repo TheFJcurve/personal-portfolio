@@ -11,7 +11,7 @@ const { profile, site } = content;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
-  title: { default: profile.name, template: `%s | ${profile.name}` },
+  title: { default: `${profile.name} | ${profile.role}`, template: `%s | ${profile.name}` },
   description: site.description,
   alternates: { canonical: "/" },
   authors: [{ name: profile.name, url: profile.siteUrl }],

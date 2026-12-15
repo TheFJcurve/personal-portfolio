@@ -51,6 +51,14 @@
     color: var(--ink);
   }
 
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  dialog::backdrop {
+    background: rgb(10 14 24 / 0.72);
+  }
+
   [id] {
     scroll-margin-top: 5.5rem;
   }
