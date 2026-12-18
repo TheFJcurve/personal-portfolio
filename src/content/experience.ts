@@ -11,7 +11,7 @@ export const experiences = [
     dates: { start: "2026-05", end: "2026-12" },
     recognition: "Outstanding evaluation",
     summary:
-      "Owned projects end to end at a scaleup and led two of them: pitching the value, writing the architecture doc, planning tickets, building, and presenting to directors. Over 100 merged PRs across the Enterprise API, its docs and the MCP server.",
+      "Owned projects end to end at a Y Combinator Top 100 scaleup and led two of them: pitching the value, writing the architecture doc, planning tickets, building, and presenting to directors.",
     highlights: [
       {
         title: "Enterprise API",
@@ -23,7 +23,7 @@ export const experiences = [
       },
       {
         title: "MCP server",
-        body: "Resources, tools and four tiers of tests for the server that lets Claude, Gemini and ChatGPT act in CoLab for a signed-in user, plus usage telemetry in Datadog.",
+        body: "Resources, tools and four tiers of tests for the server that lets Claude, Gemini and ChatGPT act in CoLab for a signed-in user, plus usage logging with client and user context, JSON logs and APM tracing in Datadog, and typed error handling with one shared Pydantic response parser across the write tools.",
       },
     ],
     stack: ["Python", "Flask", "PostgreSQL", "Redis", "TypeScript", "React", "Docker", "GitHub Actions", "Bruno", "Scalar", "FastMCP", "Auth0", "Datadog"],
